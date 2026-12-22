@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      gradle:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # Compose 1.13 chiede la piattaforma android-37.1 (vedi gradle/libs.versions.toml).
+      - dependency-name: "androidx.compose:compose-bom"
+        versions: [">=2026.11.00"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

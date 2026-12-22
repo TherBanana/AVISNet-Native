@@ -1,5 +1,8 @@
 # AVISNet Native
 
+[![CI](https://github.com/TherBanana/AVISNet-Native/actions/workflows/ci.yml/badge.svg)](https://github.com/TherBanana/AVISNet-Native/actions/workflows/ci.yml)
+[![Licenza Apache 2.0](https://img.shields.io/badge/licenza-Apache%202.0-blue)](LICENSE)
+
 Client Android nativo (Kotlin, Jetpack Compose, Material 3) per i donatori AVIS, al posto dell'app ufficiale in WebView.
 
 > **Progetto personale, non ufficiale.** Non è affiliato né approvato da AVIS o Caleidoscopio. Usa il backend esistente
@@ -23,7 +26,7 @@ vedi [Compilare e provare](docs/build.md).
 
 ## Documentazione
 
-In [`docs/`](docs/index.md), leggibile anche come sito con `uvx zensical serve`: architettura, scelte, sicurezza e
+Sul [sito del progetto](https://therbanana.github.io/AVISNet-Native/) o in [`docs/`](docs/index.md): architettura, scelte, sicurezza e
 privacy, design, stato e contratto API.
 
 ## Contribuire

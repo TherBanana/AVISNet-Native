@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problema di sicurezza
+    url: https://github.com/TherBanana/AVISNet-Native/security/policy
+    about: Non aprire una issue pubblica, segnalalo in privato.

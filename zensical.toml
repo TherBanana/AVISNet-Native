@@ -2,6 +2,9 @@
 site_name = "AVISNet Native"
 site_description = "Client Android nativo, non ufficiale, per i donatori AVIS"
 docs_dir = "docs"
+site_url = "https://therbanana.github.io/AVISNet-Native/"
+repo_url = "https://github.com/TherBanana/AVISNet-Native"
+repo_name = "TherBanana/AVISNet-Native"
 nav = [
   { "Panoramica" = "index.md" },
   { "Compilare e provare" = "build.md" },
