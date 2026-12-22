@@ -22,15 +22,15 @@ Nessun test chiama un server vero.
 
 ## Invio di modifiche al server
 
-Prenotare, spostare, cancellare e cambiare le scelte personali modificano dati presso l'AVIS. Per questo l'invio è
-**spento** se non lo si accende alla compilazione:
+Prenotare, spostare, cancellare e cambiare le scelte personali modificano dati presso l'AVIS. Nella build `release`,
+quella distribuita, l'invio è **acceso**. In `debug` e `prova` è **spento** se non lo si accende alla compilazione:
 
 | Proprietà Gradle | Cosa accende |
 |---|---|
 | `-Pavis.bookingWrites=true` | prenotazioni (donazioni ed esami) |
 | `-Pavis.choiceWrites=true` | scelte personali e disponibilità |
 
-Vale per le build `debug` e `prova`; in `release` sono `false` fissi. Non scrivere queste proprietà in un
+Non scrivere queste proprietà in un
 `gradle.properties` o in una variabile d'ambiente: resterebbero accese senza accorgersene.
 
 ## Varianti

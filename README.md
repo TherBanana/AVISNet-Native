@@ -34,8 +34,8 @@ gradlew.bat test                   # tutti i test (./gradlew su Linux e macOS)
 gradlew.bat :app:assembleDebug     # APK di prova
 ```
 
-Serve un JDK 21, e l'Android SDK solo per `:app`. L'invio di prenotazioni e scelte al server è spento per default:
-vedi [Compilare e provare](docs/build.md).
+Serve un JDK 21, e l'Android SDK solo per `:app`. Prenotazioni e scelte modificano dati veri nelle release; nelle build di
+sviluppo l'invio è spento: vedi [Compilare e provare](docs/build.md).
 
 ## Documentazione
 

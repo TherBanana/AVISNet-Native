@@ -30,10 +30,11 @@ Versione 0.11.0, al 22 dicembre 2026. "Provata" vuol dire con un account vero, s
 - L'errore di un orario già preso, e il rifiuto di un doppione dopo un timeout.
 - Le altre domande di [Domande aperte](api/99-open-questions.md).
 
-## Prima di distribuire
+## Prima di ogni release
 
-1. Consenso di Caleidoscopio e AVIS (servizio, marchio, dati sanitari).
-2. Controllare `appMinimumVersion` del tracker (vedi [Compilare](build.md#versione-dellapp-e-tracker)).
-3. Creare e custodire una chiave di firma vera.
-4. Decidere se accendere le scritture in `release`.
-5. Con il consenso del fornitore: push vere.
+- Controllare `appMinimumVersion` del tracker (vedi [Compilare](build.md#versione-dellapp-e-tracker)).
+- Le release inviano prenotazioni e scelte vere, comprese quelle degli esami, non ancora provate.
+
+## Più avanti
+
+- Push vere: servono le chiavi del fornitore.

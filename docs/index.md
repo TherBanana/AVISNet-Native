@@ -6,14 +6,13 @@ AVISNet Mobile, che è un'app Cordova + jQuery Mobile in WebView. In app si chia
 !!! warning "Progetto personale, non ufficiale"
     Non è affiliato, approvato o sostenuto da AVIS né da Caleidoscopio. Nomi e marchi sono dei rispettivi titolari.
     L'app parla con il backend esistente usando le credenziali del donatore, che vede solo i propri dati. Il protocollo è
-    ricostruito dall'app ufficiale e può cambiare senza preavviso. Prima di distribuire l'app (store o APK) serve il
-    consenso di Caleidoscopio e AVIS: tratta dati sanitari su un servizio di terzi.
+    ricostruito dall'app ufficiale e può cambiare senza preavviso.
 
 ## Cosa fa
 
 - Accesso con PIN (scelta dell'AVIS, richiesta del PIN), sessione cifrata, blocco dell'app col blocco schermo del telefono.
 - Tessera con codice a barre, storico delle donazioni, agenda, avvisi, profilo.
-- Prenotazione, spostamento e cancellazione di donazioni ed esami (invio [spento per default](build.md)).
+- Prenotazione, spostamento e cancellazione di donazioni ed esami (invio attivo nelle release, [spento nelle build di sviluppo](build.md)).
 - Esami, sospensioni, benemerenze, sezione, modulistica.
 - Scelte personali e disponibilità.
 

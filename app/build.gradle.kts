@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Prenotazioni vere: spente. Si accendono solo a mano, per una singola build: -Pavis.bookingWrites=true
+// Prenotazioni vere in debug e prova: spente. Si accendono a mano, per una singola build: -Pavis.bookingWrites=true
 val bookingWrites = providers.gradleProperty("avis.bookingWrites").map { it == "true" }.getOrElse(false)
 
 // Modifiche a scelte personali e disponibilita': come sopra, con -Pavis.choiceWrites=true
@@ -45,9 +45,9 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release")
-            // Una release non prenota e non modifica, qualunque sia la proprieta' (anche da gradle.properties): cambiarlo e' una scelta esplicita qui.
-            buildConfigField("boolean", "BOOKING_WRITES", "false")
-            buildConfigField("boolean", "CHOICE_WRITES", "false")
+            // La release distribuita prenota e modifica davvero; le proprieta' qui sopra valgono per debug e prova.
+            buildConfigField("boolean", "BOOKING_WRITES", "true")
+            buildConfigField("boolean", "CHOICE_WRITES", "true")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
