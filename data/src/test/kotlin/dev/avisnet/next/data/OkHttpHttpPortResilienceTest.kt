@@ -1,8 +1,17 @@
 package dev.avisnet.next.data
 
-import kotlinx.coroutines.withTimeout
-import kotlinx.coroutines.delay
 import dev.avisnet.next.protocol.TransportException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeout
+import mockwebserver3.MockResponse
+import okhttp3.MediaType
+import okhttp3.Protocol
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.ResponseBody
+import okio.Buffer
+import okio.BufferedSource
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import kotlin.test.Test
@@ -13,15 +22,6 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
-import kotlinx.coroutines.suspendCancellableCoroutine
-import mockwebserver3.MockResponse
-import okhttp3.MediaType
-import okhttp3.Protocol
-import okhttp3.Request
-import okhttp3.Response
-import okhttp3.ResponseBody
-import okio.Buffer
-import okio.BufferedSource
 
 /**
  * Silent retries, leaked connections, and the bookkeeping of the callback of the port: the failures
