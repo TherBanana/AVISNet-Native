@@ -1,0 +1,71 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  # Prova generale: compila e firma, ma non crea la release.
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  release:
+    name: APK firmato
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Controlla versione e note
+        run: |
+          version=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Il tag $GITHUB_REF_NAME non corrisponde a versionName $version"; exit 1
+          fi
+          awk -v v="## $version" '$0 == v { found = 1; next } /^## / { found = 0 } found' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          grep -q . "$RUNNER_TEMP/notes.md" || { echo "::error::Manca la sezione $version in CHANGELOG.md"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-disabled: true # una release non parte da una cache
+      - name: Prova, compila e firma
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          AVIS_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          export AVIS_KEYSTORE_FILE="$RUNNER_TEMP/release.p12"
+          trap 'rm -f "$AVIS_KEYSTORE_FILE"' EXIT
+          echo "$KEYSTORE_BASE64" | base64 -d > "$AVIS_KEYSTORE_FILE"
+          ./gradlew test lint :app:assembleRelease --no-configuration-cache
+      - name: Verifica la firma e prepara i file
+        run: |
+          mkdir dist
+          apk="dist/AVISNet-Native-$VERSION.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --verbose --print-certs "$apk"
+          (cd dist && sha256sum *.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: |
+            dist/
+            app/build/outputs/mapping/release/mapping.txt
+      - uses: actions/attest@v4
+        if: github.ref_type == 'tag'
+        with:
+          subject-path: dist/*.apk
+      - name: Crea la release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "AVISNet Native $VERSION" --notes-file "$RUNNER_TEMP/notes.md"

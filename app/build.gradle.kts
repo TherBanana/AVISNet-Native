@@ -9,6 +9,9 @@ val bookingWrites = providers.gradleProperty("avis.bookingWrites").map { it == "
 // Modifiche a scelte personali e disponibilita': come sopra, con -Pavis.choiceWrites=true
 val choiceWrites = providers.gradleProperty("avis.choiceWrites").map { it == "true" }.getOrElse(false)
 
+// Firma delle release: la chiave arriva dall'ambiente (workflow Release) e non sta nel repository. Senza, l'APK non e' firmato.
+val releaseKeystore = providers.environmentVariable("AVIS_KEYSTORE_FILE").orNull
+
 android {
     namespace = "dev.avisnet.next.app"
     compileSdk {
@@ -28,8 +31,20 @@ android {
         buildConfigField("String", "TRACKER_URL", "\"https://support.caleidoscopio.it/tracker/AVISNetMobile.json\"")
     }
 
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = providers.environmentVariable("AVIS_KEYSTORE_PASSWORD").get()
+                keyAlias = "avisnet"
+                keyPassword = storePassword
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             // Una release non prenota e non modifica, qualunque sia la proprieta' (anche da gradle.properties): cambiarlo e' una scelta esplicita qui.
             buildConfigField("boolean", "BOOKING_WRITES", "false")
             buildConfigField("boolean", "CHOICE_WRITES", "false")

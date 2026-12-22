@@ -6,13 +6,26 @@
 Client Android nativo (Kotlin, Jetpack Compose, Material 3) per i donatori AVIS, al posto dell'app ufficiale in WebView.
 
 > **Progetto personale, non ufficiale.** Non è affiliato né approvato da AVIS o Caleidoscopio. Usa il backend esistente
-> con le credenziali del donatore. Prima di distribuire l'app serve il consenso di Caleidoscopio e AVIS.
+> con le credenziali del donatore.
 
 <p>
   <img src="docs/assets/screenshots/card-light.png" width="240" alt="Tessera">
   <img src="docs/assets/screenshots/agenda-chiaro.png" width="240" alt="Agenda">
   <img src="docs/assets/screenshots/booking-riepilogo.png" width="240" alt="Riepilogo della prenotazione">
 </p>
+
+## Scaricare
+
+L'APK firmato è nella pagina delle [release](https://github.com/TherBanana/AVISNet-Native/releases), per Android 8.0 o
+successivo. Per controllare che sia quello compilato da questo repository:
+
+```
+sha256sum -c SHA256SUMS
+gh attestation verify AVISNet-Native-<versione>.apk -R TherBanana/AVISNet-Native
+apksigner verify --print-certs AVISNet-Native-<versione>.apk
+```
+
+L'impronta SHA-256 del certificato di firma è `df954a695cc206337e2493ae388e27b48019d7f365037d282e69154a242ffe7e`.
 
 ## Build
 
