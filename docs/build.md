@@ -2,7 +2,7 @@
 
 ## Requisiti
 
-- JDK 17 o superiore. Gradle lo scarica il wrapper (versione e SHA-256 fissati).
+- JDK 17 o superiore (21 per i test di `:app`, richiesto da Robolectric). Gradle lo scarica il wrapper (versione e SHA-256 fissati).
 - Android SDK solo per `:app` (piattaforma `android-37.0`), con il percorso in `local.properties` (`sdk.dir=...`).
   `:core:protocol` e `:data` sono Kotlin/JVM puro e i loro test girano senza SDK.
 

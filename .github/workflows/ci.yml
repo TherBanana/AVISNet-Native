@@ -19,8 +19,13 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21 # Robolectric con SDK 36
       - uses: gradle/actions/setup-gradle@v6
         with:
           cache-provider: basic
       - run: ./gradlew test lint :app:assembleDebug
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: report-test
+          path: "**/build/reports/"
