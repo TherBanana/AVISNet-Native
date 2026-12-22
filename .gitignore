@@ -1,0 +1,24 @@
+# Build / IDE
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Riferimento: codice dell'app legacy estratto dall'APK (terze parti, non va committato)
+reference/
+
+# Credenziali e dati personali di test
+*.secrets
+secrets.properties
+.env
+
+# Documentazione generata da Zensical
+site/
+.cache/

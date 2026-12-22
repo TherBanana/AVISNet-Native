@@ -1,0 +1,41 @@
+[project]
+site_name = "AVISNet Native"
+site_description = "Client Android nativo, non ufficiale, per i donatori AVIS"
+docs_dir = "docs"
+nav = [
+  { "Panoramica" = "index.md" },
+  { "Compilare e provare" = "build.md" },
+  { "Progetto" = [
+    { "Architettura" = "architettura.md" },
+    { "Scelte e motivi" = "scelte.md" },
+    { "Sicurezza e privacy" = "sicurezza-privacy.md" },
+    { "Design" = "design.md" },
+    { "Stato e cose aperte" = "stato.md" },
+  ] },
+  { "Analisi" = [
+    { "L'app originale" = "analisi-app-originale.md" },
+    { "Metodo di lavoro" = "metodo.md" },
+  ] },
+  { "Contratto API" = [
+    { "Panoramica" = "api/00-overview.md" },
+    { "Endpoint principali" = "api/10-v1-endpoints.md" },
+    { "Altri endpoint" = "api/20-v2-endpoints.md" },
+    { "Domande aperte e verifiche" = "api/99-open-questions.md" },
+  ] },
+]
+
+[project.theme]
+language = "it"
+features = ["navigation.sections", "navigation.top", "content.code.copy"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Tema scuro"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Tema chiaro"

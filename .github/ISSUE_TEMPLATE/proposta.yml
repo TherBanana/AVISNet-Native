@@ -1,0 +1,9 @@
+name: Proposta
+description: Un'idea o una funzione
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Che cosa vorresti e perché
+    validations:
+      required: true

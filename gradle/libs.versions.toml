@@ -1,0 +1,50 @@
+[versions]
+# Verificate il 2026-12-18: services.gradle.org (Gradle 9.9.4), Maven Central + GitHub releases (Kotlin 2.5.0, JUnit 6.1.3, kotlinx-serialization 1.13.0, kotlinx-coroutines 1.11.0)
+kotlin = "2.5.0"
+junit = "6.1.3"
+kotlinx-serialization = "1.13.0"
+kotlinx-coroutines = "1.11.0"
+# Verificate il 2026-12-19: Maven Central `maven-metadata.xml` (okhttp release 5.5.1)
+okhttp = "5.5.1"
+# Verificate il 2026-12-22: Google Maven e Maven Central
+agp = "9.5.3"
+# Compose 1.12: la 1.13 (BOM 2026.11+) chiede la piattaforma android-37.1, qui e' installata la 37.0
+compose-bom = "2026.09.00"
+activity = "1.13.1"
+lifecycle = "2.11.1"
+navigation = "2.10.2"
+core-ktx = "1.20.0"
+robolectric = "4.18.1"
+androidx-test-junit = "1.3.0"
+junit4 = "4.13.2"
+
+[libraries]
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
+# mockwebserver3 e non `mockwebserver`: quest'ultimo e' la vecchia API (okhttp3.mockwebserver) e il suo POM porta JUnit 4 come dipendenza compile; il progetto usa JUnit Platform.
+okhttp-mockwebserver3 = { module = "com.squareup.okhttp3:mockwebserver3", version.ref = "okhttp" }
+
+androidx-core = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+androidx-lifecycle-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-lifecycle-runtime = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-foundation = { module = "androidx.compose.foundation:foundation" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+androidx-test-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-test-junit" }
+junit4 = { module = "junit:junit", version.ref = "junit4" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+android-application = { id = "com.android.application", version.ref = "agp" }

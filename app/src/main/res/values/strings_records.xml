@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="suspensions_title">Sospensioni</string>
+    <string name="suspensions_empty_title">Nessuna sospensione</string>
+    <string name="suspensions_empty_body">Non risultano periodi in cui non puoi donare.</string>
+    <string name="suspensions_open">Vedi le sospensioni</string>
+    <string name="suspension_active">In corso</string>
+    <string name="suspension_overdue">In corso, oltre la fine prevista</string>
+    <string name="suspension_planned">Programmata</string>
+    <string name="suspension_ended">Conclusa</string>
+    <string name="suspension_from">dal %1$s</string>
+    <string name="suspension_to">fino al %1$s</string>
+    <string name="suspension_expected">fine prevista il %1$s</string>
+    <string name="suspension_open">fine non indicata</string>
+
+    <string name="merits_title">Benemerenze</string>
+    <string name="merits_empty_title">Nessuna benemerenza</string>
+    <string name="merits_empty_body">Qui troverai i riconoscimenti che la tua Avis ti assegna.</string>
+    <string name="merits_open">Vedi le benemerenze</string>
+    <string name="merit_unnamed">Benemerenza</string>
+    <string name="merit_collected">Ritirata</string>
+    <string name="merit_to_collect">Da ritirare nella tua sezione</string>
+
+    <string name="section_title">La mia sezione</string>
+    <string name="section_empty_title">Sezione non trovata</string>
+    <string name="section_empty_body">Il server non indica la tua sezione.</string>
+    <string name="section_address">Indirizzo</string>
+    <string name="section_phone">Telefono</string>
+    <string name="section_mobile">Cellulare</string>
+    <string name="section_email">E-mail</string>
+    <string name="section_fax">Fax</string>
+    <string name="section_code">Codice nazionale</string>
+    <string name="section_map">Cerca sulla mappa</string>
+    <string name="section_call">Chiama</string>
+    <string name="section_write">Scrivi</string>
+    <string name="section_no_app">Su questo telefono non c’è un’app per farlo.</string>
+</resources>

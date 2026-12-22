@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="booking_open">Dona</string>
+    <string name="booking_title">Prenota</string>
+    <string name="booking_what_question">Cosa vuoi donare?</string>
+    <string name="booking_where_question">Dove vuoi donare?</string>
+    <string name="booking_search">Cerca la sede</string>
+    <string name="booking_no_match">Nessuna sede trovata.</string>
+    <string name="booking_favorites">Preferite</string>
+    <string name="booking_other_places">Altre sedi</string>
+    <string name="booking_favorite">Preferita: %1$s</string>
+    <string name="booking_when_question">Quando vuoi donare?</string>
+    <string name="booking_what">Cosa</string>
+    <string name="booking_where">Dove</string>
+    <string name="booking_time">Ora</string>
+    <string name="booking_change">Cambia</string>
+    <string name="booking_previous_week">Settimana precedente</string>
+    <string name="booking_next_week">Settimana successiva</string>
+    <string name="booking_what_time">A che ora?</string>
+    <string name="booking_no_days">In questa settimana non ci sono posti liberi. Prova la successiva.</string>
+    <string name="booking_no_days_last">In questa settimana non ci sono posti liberi.</string>
+    <string name="booking_no_times">Per questo giorno non ci sono più orari liberi. Scegline un altro.</string>
+    <string name="booking_no_options_title">Niente da prenotare</string>
+    <string name="booking_no_options_body">La tua Avis non offre posti in questo momento. Riprova più avanti.</string>
+    <string name="booking_no_options_change">Per questa scelta non ci sono posti. Prova a cambiarla.</string>
+    <string name="booking_hidden_title">Prenotazioni non attive</string>
+    <string name="booking_hidden_body">La tua Avis non accetta prenotazioni dal telefono. Contattala direttamente.</string>
+    <string name="booking_existing_title">Hai già un appuntamento</string>
+    <string name="booking_existing_proposal">Hai già una richiesta in attesa</string>
+    <string name="booking_existing_convocation">Hai già una convocazione</string>
+    <string name="booking_existing_other">C’è già qualcosa in programma</string>
+    <string name="booking_existing_not_sent">La nuova richiesta non è stata registrata.</string>
+    <string name="booking_existing_change">Per cambiarlo contatta la tua Avis.</string>
+    <string name="booking_to_agenda">Vai all’agenda</string>
+    <string name="booking_continue">Continua: %1$s, %2$s</string>
+    <string name="booking_continue_empty">Scegli giorno e ora</string>
+
+    <string name="booking_summary">Riepilogo</string>
+    <string name="booking_message">Messaggio della tua Avis</string>
+    <string name="booking_message_unreadable">C’è un messaggio che qui non si può mostrare. Chiedi alla tua Avis prima di prenotare.</string>
+    <string name="booking_read">Ho letto</string>
+    <string name="booking_checked">Giorno, ora e sede sono giusti</string>
+    <string name="booking_send">Prenota la donazione</string>
+    <string name="booking_off">Versione di prova: l’invio delle richieste è disattivato.</string>
+    <string name="booking_unsure">Non sappiamo se la richiesta è arrivata. Non inviarla di nuovo: controlla prima l’agenda o chiedi alla tua Avis.</string>
+    <string name="booking_refused">La richiesta non è stata accettata. Scegli un altro orario.</string>
+    <string name="booking_refused_text">La richiesta non è stata accettata: %1$s</string>
+
+    <string name="booking_check_title">Controlla i tuoi appuntamenti</string>
+    <string name="booking_check_body">L’ultima richiesta partita da questo telefono (prenotare, spostare o cancellare) è rimasta senza risposta. Guarda com’è adesso, prima di farne un’altra.</string>
+    <string name="booking_check_found">I tuoi appuntamenti adesso</string>
+    <string name="booking_check_none">Adesso non risulta nessun appuntamento. Una prenotazione potrebbe comparire più tardi: nel dubbio chiedi alla tua Avis.</string>
+    <string name="booking_check_yes">È tutto a posto</string>
+    <string name="booking_check_agenda">Se volevi spostare o cancellare, fallo dall’agenda aprendo l’appuntamento: da qui se ne prenota uno nuovo.</string>
+    <string name="booking_check_new">Prenota un nuovo appuntamento</string>
+    <string name="booking_check_no">Non va bene: riprova</string>
+
+    <string name="booking_done_title">Ci vediamo\nil %1$s</string>
+    <string name="booking_proposal_title">Richiesta\ninviata</string>
+    <string name="booking_done_details">Ore %1$s, %2$s</string>
+    <string name="booking_proposal_details">%1$s, ore %2$s. Aspetta la conferma della tua Avis.</string>
+    <string name="booking_calendar">Aggiungi al calendario</string>
+    <string name="booking_calendar_title">Donazione: %1$s</string>
+    <string name="booking_to_card">Torna alla tessera</string>
+
+    <string name="booking_exams_title">Prenota esami</string>
+    <string name="booking_exams_what">Cosa ti serve?</string>
+    <string name="booking_exams_where">Dove vuoi andare?</string>
+    <string name="booking_exams_when">Quando vuoi andare?</string>
+    <string name="booking_exams_send">Prenota gli esami</string>
+    <string name="booking_exams_calendar">Esami: %1$s</string>
+
+    <string name="manage_open">Sposta o cancella</string>
+    <string name="manage_title">Il tuo appuntamento</string>
+    <string name="manage_heading">Vuoi cambiarlo?</string>
+    <string name="manage_move">Sposta</string>
+    <string name="manage_cancel">Cancella</string>
+    <string name="manage_not_allowed">Questo appuntamento non si può cambiare dal telefono: contatta la tua Avis.</string>
+    <string name="manage_gone">Questo appuntamento non risulta più com’è scritto qui. Guarda l’agenda aggiornata o chiedi alla tua Avis.</string>
+    <plurals name="manage_too_late">
+        <item quantity="one">Si può cambiare solo fino al giorno prima: contatta la tua Avis.</item>
+        <item quantity="other">Si può cambiare solo fino a %1$d giorni prima: contatta la tua Avis.</item>
+    </plurals>
+    <string name="manage_refused">La richiesta non è stata accettata: contatta la tua Avis.</string>
+    <string name="manage_instead_of">Al posto di</string>
+    <string name="manage_old">Appuntamento di adesso</string>
+    <string name="manage_move_send">Sposta l’appuntamento</string>
+    <string name="manage_moved_note">Se avevi messo quello di prima nel calendario del telefono, toglilo da lì.</string>
+    <string name="manage_cancel_title">Cancellare?</string>
+    <string name="manage_cancel_checked">Voglio cancellare questo appuntamento</string>
+    <string name="manage_cancel_send">Cancella l’appuntamento</string>
+    <string name="manage_cancelled_title">Appuntamento cancellato</string>
+    <string name="manage_cancelled_day">L’appuntamento del %1$s non c’è più.</string>
+    <string name="manage_calendar_note">Se l’avevi messo nel calendario del telefono, toglilo da lì.</string>
+    <string name="manage_book_again">Prenota un altro giorno</string>
+</resources>

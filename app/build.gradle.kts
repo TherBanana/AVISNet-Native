@@ -1,0 +1,93 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+}
+
+// Prenotazioni vere: spente. Si accendono solo a mano, per una singola build: -Pavis.bookingWrites=true
+val bookingWrites = providers.gradleProperty("avis.bookingWrites").map { it == "true" }.getOrElse(false)
+
+// Modifiche a scelte personali e disponibilita': come sopra, con -Pavis.choiceWrites=true
+val choiceWrites = providers.gradleProperty("avis.choiceWrites").map { it == "true" }.getOrElse(false)
+
+android {
+    namespace = "dev.avisnet.next.app"
+    compileSdk {
+        version = release(37)
+    }
+
+    defaultConfig {
+        applicationId = "dev.avisnet.next"
+        minSdk = 26 // java.time senza desugaring
+        targetSdk = 37
+        // GATE DI RILASCIO (docs/build.md, A11): stessa scala di `appMinimumVersion` del tracker (4 cifre).
+        // 1046 e' la versione dell'app ufficiale da cui e' ricostruito il protocollo.
+        versionCode = 1046
+        versionName = "0.11.0"
+        buildConfigField("boolean", "BOOKING_WRITES", "$bookingWrites")
+        buildConfigField("boolean", "CHOICE_WRITES", "$choiceWrites")
+        buildConfigField("String", "TRACKER_URL", "\"https://support.caleidoscopio.it/tracker/AVISNetMobile.json\"")
+    }
+
+    buildTypes {
+        release {
+            // Una release non prenota e non modifica, qualunque sia la proprieta' (anche da gradle.properties): cambiarlo e' una scelta esplicita qui.
+            buildConfigField("boolean", "BOOKING_WRITES", "false")
+            buildConfigField("boolean", "CHOICE_WRITES", "false")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+        // La release provata sul telefono dell'utente: stesso R8, non debuggabile, ma firmata con la chiave di debug (si installa
+        // sopra il debug senza perdere i dati) e con gli interruttori a mano come nel debug. Non si distribuisce.
+        create("prova") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            buildConfigField("boolean", "BOOKING_WRITES", "$bookingWrites")
+            buildConfigField("boolean", "CHOICE_WRITES", "$choiceWrites")
+        }
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            // SourceGuardTest legge i sorgenti: devono essere input del task.
+            it.inputs.dir("src/main/kotlin").withPropertyName("guardSources").withPathSensitivity(PathSensitivity.RELATIVE)
+            it.systemProperty("user.timezone", "UTC")
+            it.maxHeapSize = "1536m"
+            it.maxParallelForks = 2
+        }
+    }
+}
+
+dependencies {
+    implementation(project(":data"))
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.material3)
+    implementation(libs.androidx.core)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.viewmodel)
+    implementation(libs.androidx.lifecycle.runtime)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.kotlinx.coroutines.core)
+
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.junit4)
+    testImplementation(libs.kotlin.test)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.junit)
+    testImplementation(libs.compose.ui.test.junit4)
+    debugImplementation(libs.compose.ui.test.manifest)
+}

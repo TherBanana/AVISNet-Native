@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exams_title">Esami</string>
+    <string name="exams_empty_title">Nessun esame</string>
+    <string name="exams_empty_body">Qui troverai gli esami con un esito, quando la tua Avis li rende disponibili.</string>
+    <string name="exams_undated">Esame senza data</string>
+    <string name="exams_reports_elsewhere">I referti si leggono nell’app ufficiale AVISNet Mobile.</string>
+</resources>

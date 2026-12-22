@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forms_title">Modulistica</string>
+    <string name="forms_empty_title">Nessun modulo</string>
+    <string name="forms_empty_body">Qui troverai i documenti che la tua Avis mette a disposizione.</string>
+    <string name="forms_category_empty">Nessun documento in questa categoria.</string>
+    <string name="forms_other">Altri documenti</string>
+    <string name="forms_unnamed">Documento</string>
+    <string name="forms_show">Mostra i documenti</string>
+    <string name="forms_hide">Nascondi i documenti</string>
+    <string name="forms_open">Apri</string>
+    <string name="forms_file">File</string>
+    <string name="forms_web">Pagina web</string>
+    <string name="forms_downloading">Scaricamento in corso…</string>
+    <string name="forms_missing">Questo documento non è disponibile. Chiedi alla tua Avis.</string>
+    <string name="forms_no_app">Su questo telefono non c’è un’app per aprirlo. Puoi salvarlo.</string>
+    <string name="forms_no_browser">Su questo telefono non c’è un’app per aprire la pagina.</string>
+    <string name="forms_save">Salva il file</string>
+    <string name="forms_saved">File salvato.</string>
+    <string name="forms_not_saved">Il file non è stato salvato.</string>
+</resources>

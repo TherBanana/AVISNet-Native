@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="access_choose_title">Qual è la\ntua Avis?</string>
+    <string name="access_search">Cerca la provincia</string>
+    <string name="access_no_match">Nessuna provincia trovata.</string>
+    <string name="access_choose_hint">Non la trovi? Chiedi alla tua Avis se aderisce al servizio.</string>
+
+    <string name="access_title">Accesso</string>
+    <string name="access_login_title">Entra con il tuo PIN</string>
+    <string name="access_contact_both">Cellulare o e-mail</string>
+    <string name="access_contact_phone">Cellulare</string>
+    <string name="access_contact_email">E-mail</string>
+    <string name="access_pin">PIN</string>
+    <string name="access_pin_show">Mostra il PIN</string>
+    <string name="access_pin_hide">Nascondi il PIN</string>
+    <string name="access_login">Accedi</string>
+    <string name="access_no_pin">Primo accesso o PIN dimenticato?</string>
+    <string name="access_no_pin_body">In tutti e due i casi il PIN ti arriva per SMS o e-mail.</string>
+    <string name="access_ask_pin">Ricevi il PIN</string>
+    <string name="access_ask_new_pin">Richiedi un nuovo PIN</string>
+    <string name="access_expired">La sessione è scaduta: accedi di nuovo per continuare.</string>
+    <string name="access_change_title">Cambiare Avis?</string>
+    <string name="access_change_body">Stai per entrare in un’Avis diversa: l’accesso di prima verrà sostituito.</string>
+    <string name="access_change_confirm">Entra</string>
+
+    <string name="access_request_title">Ricevi il PIN</string>
+    <string name="access_request_body">Vale per il primo accesso e se hai dimenticato il PIN. Usa i dati che hai dato alla tua Avis.</string>
+    <string name="access_first_name">Nome</string>
+    <string name="access_last_name">Cognome</string>
+    <string name="access_birth">Data di nascita</string>
+    <string name="access_birth_hint">gg/mm/aaaa</string>
+    <string name="access_consent">Accetto il trattamento dei dati personali</string>
+    <string name="access_read_privacy">Leggi l’informativa</string>
+    <string name="access_privacy_title">Informativa privacy</string>
+    <string name="access_send_pin">Inviami il PIN</string>
+
+    <string name="access_pin_sent">PIN richiesto: arriva per SMS o e-mail.</string>
+    <string name="access_rejected">PIN o dati non corretti.</string>
+    <string name="access_unsure">Non sappiamo se l’accesso è riuscito. Se il PIN viene rifiutato, richiedine uno nuovo.</string>
+    <string name="access_unknown">Non sappiamo se l’accesso è riuscito. Richiedi un nuovo PIN.</string>
+    <string name="access_cancelled">L’accesso è stato interrotto. Se il PIN non funziona, richiedine uno nuovo.</string>
+    <string name="access_pin_unsure">Se non ricevi il PIN, riprova tra qualche minuto.</string>
+
+    <string name="access_error_contact_missing">Scrivi il cellulare o l’e-mail.</string>
+    <string name="access_error_email">Controlla l’indirizzo e-mail.</string>
+    <string name="access_error_phone">Controlla il numero di cellulare.</string>
+    <string name="access_error_use_phone">Per questa Avis usa il numero di cellulare.</string>
+    <string name="access_error_use_email">Per questa Avis usa l’e-mail.</string>
+    <string name="access_error_pin">Scrivi il PIN.</string>
+    <string name="access_error_first_name">Scrivi il nome.</string>
+    <string name="access_error_last_name">Scrivi il cognome.</string>
+    <string name="access_error_birth">Scrivi una data valida, per esempio 31/01/1980.</string>
+    <string name="access_error_consent">Per ricevere il PIN serve il consenso.</string>
+</resources>

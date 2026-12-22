@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_donor">Donatore</string>
+    <string name="card_profile">Profilo</string>
+    <string name="card_number">Tessera %1$s</string>
+    <string name="card_blood_description">Gruppo sanguigno %1$s</string>
+    <plurals name="card_donations">
+        <item quantity="one">%d donazione</item>
+        <item quantity="other">%d donazioni</item>
+    </plurals>
+    <string name="card_no_donations">La tua prima donazione ti aspetta.</string>
+    <string name="card_history">Le tue donazioni</string>
+    <string name="card_open_history">Vedi lo storico</string>
+    <string name="card_show_code">Mostra il codice a barre grande</string>
+    <string name="card_barcode">Codice a barre del codice fiscale</string>
+    <string name="card_next_donation">Prossima donazione</string>
+    <string name="card_next_appointment">Prossimo appuntamento</string>
+    <string name="card_next_none">Nessun appuntamento in programma.</string>
+    <string name="card_next_open">Apri l’agenda</string>
+    <string name="card_at_time">ore %1$s</string>
+    <string name="card_type_proposal">Proposta da confermare</string>
+    <string name="card_type_waiting">In lista d’attesa</string>
+    <string name="card_type_convocation">Convocazione senza appuntamento</string>
+    <string name="card_last_donation">Ultima donazione: %1$s</string>
+    <string name="card_not_found_title">Donatore non trovato</string>
+    <string name="card_not_found_body">Il servizio della tua Avis non ha restituito la tua tessera.</string>
+    <string name="card_no_code">Il codice a barre non è disponibile.</string>
+
+    <string name="history_title">Donazioni</string>
+    <plurals name="history_word">
+        <item quantity="one">donazione</item>
+        <item quantity="other">donazioni</item>
+    </plurals>
+    <plurals name="history_since">
+        <item quantity="one">donazione\ndal %d</item>
+        <item quantity="other">donazioni\ndal %d</item>
+    </plurals>
+    <plurals name="history_more_in_year">
+        <item quantity="one">%1$s e un’altra</item>
+        <item quantity="other">%1$s e altre %2$d</item>
+    </plurals>
+    <plurals name="history_older">
+        <item quantity="one">e un’altra più vecchia</item>
+        <item quantity="other">e altre %d più vecchie</item>
+    </plurals>
+    <string name="history_undated">Senza data</string>
+    <string name="history_unknown_date">Data non disponibile</string>
+    <string name="history_expanded">Espanso</string>
+    <string name="history_collapsed">Compresso</string>
+    <string name="history_show">Mostra i dettagli</string>
+    <string name="history_hide">Nascondi i dettagli</string>
+    <string name="history_empty_title">Ancora nessuna donazione</string>
+    <string name="history_empty_body">Qui troverai tutte le tue donazioni.</string>
+
+    <string name="profile_birth">Nascita</string>
+    <string name="profile_blood">Gruppo sanguigno</string>
+    <string name="profile_mobile">Cellulare</string>
+    <string name="profile_email">E-mail</string>
+    <string name="profile_ecg">Ultimo ECG</string>
+    <string name="profile_exams">Ultimi esami</string>
+    <string name="profile_avis">La tua Avis</string>
+    <string name="profile_notifications">Dopo l’uscita questo telefono potrebbe ricevere ancora notifiche per il tuo account.</string>
+    <string name="profile_logout">Esci</string>
+    <string name="profile_logout_title">Vuoi uscire?</string>
+    <string name="profile_logout_body">Per rientrare dovrai accedere di nuovo con il PIN.</string>
+    <string name="profile_logout_failed">L’uscita non è riuscita: i dati di accesso sono ancora su questo telefono.</string>
+    <string name="profile_version">Versione %1$s</string>
+    <string name="profile_unofficial">App non ufficiale, non collegata ad AVIS né a Caleidoscopio.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Goccia</string>
+    <string name="tab_card">Tessera</string>
+    <string name="tab_agenda">Agenda</string>
+    <string name="tab_notices">Avvisi</string>
+    <string name="back">Indietro</string>
+    <string name="close">Chiudi</string>
+    <string name="retry">Riprova</string>
+    <string name="cancel">Annulla</string>
+    <string name="loading">Caricamento in corso</string>
+    <string name="stale_data">Dati non aggiornati. %1$s</string>
+
+    <string name="lock_title">Goccia è bloccata</string>
+    <string name="lock_prompt">Conferma che sei tu.</string>
+    <string name="lock_body">Sbloccala come sblocchi il telefono.</string>
+    <string name="lock_open">Sblocca</string>
+
+    <string name="error_offline_title">Non riusciamo a collegarci</string>
+    <string name="error_offline_body">Controlla la connessione e riprova.</string>
+    <string name="error_server_title">Il server non risponde</string>
+    <string name="error_server_body">Il servizio della tua Avis ha un problema. Riprova tra qualche minuto.</string>
+    <string name="error_secure_title">Connessione non sicura</string>
+    <string name="error_secure_body">Ci siamo fermati per proteggere i tuoi dati. Prova con un’altra rete.</string>
+    <string name="error_protocol_title">Risposta non riconosciuta</string>
+    <string name="error_protocol_body">Il servizio è cambiato: potrebbe servire una nuova versione dell’app.</string>
+    <string name="error_outage_title">Servizio sospeso</string>
+    <string name="error_outage_body">Il servizio non è disponibile in questo momento. Riprova più tardi.</string>
+    <string name="error_blocked_title">App disattivata</string>
+    <string name="error_blocked_body">Il servizio ha disattivato questa app.</string>
+    <string name="error_update_title">Serve una versione più recente</string>
+    <string name="error_update_body">Questa versione dell’app non è più accettata dal servizio.</string>
+    <string name="error_province_title">Avis non disponibile</string>
+    <string name="error_province_mobile">Questa Avis non ha ancora aderito al servizio per telefono.</string>
+    <string name="error_province_software">Questa Avis non ha aderito ad AVISNet.</string>
+    <string name="error_province_disabled">Il servizio di questa Avis è disattivato per ora.</string>
+    <string name="error_generic_title">Qualcosa non ha funzionato</string>
+    <string name="error_generic_body">Riprova tra poco.</string>
+</resources>

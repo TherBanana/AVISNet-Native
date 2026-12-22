@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yes">Sì</string>
+    <string name="no">No</string>
+    <string name="save">Salva</string>
+
+    <string name="choices_title">Scelte personali</string>
+    <string name="choice_paper_report">Ricevi il referto cartaceo</string>
+    <string name="choice_waives_merits">Rinuncia alle benemerenze</string>
+    <string name="choice_waives_reimbursement">Rinuncia al rimborso</string>
+    <string name="choice_newsletter_privacy">Privacy giornalino</string>
+    <string name="choice_newsletter_mode">Invio giornalino</string>
+    <string name="choice_merits_privacy">Privacy benemerenze</string>
+    <string name="choice_data_privacy">Privacy dati personali</string>
+    <string name="choice_missing">Non indicato</string>
+    <string name="choice_ask_section">Quello che qui non si può cambiare lo cambia la tua sezione.</string>
+    <string name="choice_off">In questa versione dell’app le modifiche sono spente.</string>
+
+    <string name="availability_title">Disponibilità</string>
+    <string name="availability_days">Giorni preferiti</string>
+    <string name="availability_no_day">Nessun giorno</string>
+    <string name="availability_contact">Come contattarti</string>
+    <string name="availability_place">Punto prelievo</string>
+    <string name="availability_group">Gruppo organizzato</string>
+    <string name="availability_pick_contact">Per salvare scegli anche come contattarti.</string>
+    <string name="availability_leave_title">Uscire senza salvare?</string>
+    <string name="availability_leave_body">Le modifiche alla disponibilità andranno perse.</string>
+    <string name="availability_leave">Esci senza salvare</string>
+    <string name="availability_stay">Resta</string>
+    <string name="contact_phone">Elenco telefonico</string>
+    <string name="contact_email">E-mail</string>
+    <string name="contact_letter">Lettera</string>
+    <string name="contact_labels">Etichette</string>
+    <string name="contact_sms">SMS</string>
+    <string name="contact_mobile">Mobile</string>
+
+    <string name="availability_confirm_title">Salvare la disponibilità?</string>
+    <string name="availability_confirm_body">Giorni: %1$s.\nContatto: %2$s.\n\nLa tua Avis vedrà questa scelta al posto di quella di prima.</string>
+    <string name="confirm_paper_on_title">Ricevere il referto cartaceo?</string>
+    <string name="confirm_paper_on_body">Chiedi alla tua Avis di mandarti i referti anche su carta.</string>
+    <string name="confirm_paper_off_title">Non ricevere più il referto cartaceo?</string>
+    <string name="confirm_paper_off_body">La tua Avis non ti manderà più i referti su carta.</string>
+    <string name="confirm_waive_on_title">Rinunciare alle benemerenze?</string>
+    <string name="confirm_waive_on_body">La tua Avis saprà che non vuoi ricevere riconoscimenti per le tue donazioni.</string>
+    <string name="confirm_waive_off_title">Non rinunciare più alle benemerenze?</string>
+    <string name="confirm_waive_off_body">La tua Avis saprà che vuoi ricevere i riconoscimenti per le tue donazioni.</string>
+
+    <string name="outcome_saved">Modifica salvata.</string>
+    <string name="outcome_sent">Modifica inviata, ma non riusciamo a rileggerla. Aggiorna più tardi per controllare.</string>
+    <string name="outcome_not_saved">La modifica non risulta salvata. Controlla e, se serve, riprova.</string>
+    <string name="outcome_unknown">Non sappiamo se la modifica è arrivata. Controlla qui quando torna la connessione.</string>
+    <string name="outcome_refused">La tua Avis non ha accettato la modifica.</string>
+    <string name="outcome_not_allowed">La tua Avis non permette questa modifica.</string>
+</resources>
