@@ -27,6 +27,11 @@ apksigner verify --print-certs AVISNet-Native-<versione>.apk
 
 L'impronta SHA-256 del certificato di firma è `df954a695cc206337e2493ae388e27b48019d7f365037d282e69154a242ffe7e`.
 
+## Segnalare un problema
+
+Vedi [SUPPORT.md](SUPPORT.md): quale modulo usare, e cosa va chiesto invece alla tua AVIS. Le issue sono pubbliche:
+niente dati personali.
+
 ## Build
 
 ```

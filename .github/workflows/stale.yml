@@ -1,0 +1,25 @@
+# Chiude solo le issue in attesa di una risposta che non arriva.
+name: Issue senza risposta
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/stale@v11
+        with:
+          only-issue-labels: in attesa di risposta
+          days-before-issue-stale: 14
+          days-before-issue-close: 14
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          stale-issue-label: inattiva
+          stale-issue-message: >
+            Aspettiamo una risposta da due settimane. Senza novità questa issue verrà chiusa fra altre due.
+          close-issue-message: >
+            Chiusa per mancanza di risposta. Se il problema c'è ancora, scrivi qui o apri una nuova issue.

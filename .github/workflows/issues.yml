@@ -1,0 +1,25 @@
+name: Issue
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  smista:
+    name: Etichette e avvisi
+    if: github.event.issue.pull_request == null
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/github-script@v9
+        with:
+          script: await require('./.github/scripts/issues.js')({ github, context })

@@ -2,6 +2,14 @@
 
 Grazie. È un progetto personale: le risposte possono farsi attendere. Per modifiche grandi apri prima una issue.
 
+## Etichette delle issue
+
+Le mettono i moduli e l'automazione: `da valutare` all'apertura, `area: …` dalla scelta nel modulo, `dati personali` se
+il testo sembra contenerne. A mano: togli `da valutare` dopo averla letta; metti `in attesa di risposta` quando serve
+un'informazione (senza risposta la issue si chiude dopo quattro settimane).
+
+Se tocchi l'automazione: `node --test .github/scripts/issues.test.js`.
+
 ## Preparare l'ambiente
 
 Vedi [Compilare e provare](docs/build.md). Prima di aprire una pull request:

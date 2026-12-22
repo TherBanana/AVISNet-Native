@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Problema di sicurezza
-    url: https://github.com/TherBanana/AVISNet-Native/security/policy
-    about: Non aprire una issue pubblica, segnalalo in privato.
+    url: https://github.com/TherBanana/AVISNet-Native/security/advisories/new
+    about: Segnalalo in privato, non aprire una issue pubblica.
+  - name: Prenotazioni, idoneità, referti, dati sbagliati
+    url: https://github.com/TherBanana/AVISNet-Native/blob/main/SUPPORT.md
+    about: Riguardano la tua AVIS e non l'app. Qui c'è a chi rivolgerti.

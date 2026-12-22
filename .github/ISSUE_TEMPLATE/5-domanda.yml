@@ -1,0 +1,41 @@
+name: Domanda
+description: Un dubbio su come funziona l'app o sulla documentazione
+labels: ["domanda", "da valutare"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > Questa pagina è **pubblica**. Non scrivere PIN, codice fiscale, nomi, telefono, email, dati sanitari, e non
+        > allegare schermate o file che li mostrano.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: La parte dell'app interessata.
+      options:
+        - Accesso e PIN
+        - Tessera e profilo
+        - Prenotazione donazioni
+        - Prenotazione esami
+        - Elenco esami
+        - Scelte e disponibilità
+        - Notifiche e avvisi
+        - Modulistica
+        - Blocco dell’app
+        - Altro / non so
+    validations:
+      required: false
+  - type: textarea
+    id: domanda
+    attributes:
+      label: La tua domanda
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Prima di inviare
+      options:
+        - label: Nel testo e negli allegati non ci sono dati personali o sanitari.
+          required: true
