@@ -1,5 +1,7 @@
 package dev.avisnet.next.data
 
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.delay
 import dev.avisnet.next.protocol.TransportException
 import java.io.IOException
 import java.util.concurrent.TimeUnit
@@ -178,7 +180,10 @@ class OkHttpHttpPortResilienceTest {
             }
 
             assertEquals(sent, server.requestCount)
-            assertEquals(0, port.runningCalls())
+            // OkHttp toglie la chiamata dal conteggio subito dopo aver consegnato la risposta: si aspetta.
+            withTimeout(2_000) {
+                while (port.runningCalls() != 0) delay(20)
+            }
             val open = port.clientForTests.connectionPool.connectionCount()
             assertTrue(open <= 1, "$open connections left in the pool after $sent requests")
         }
