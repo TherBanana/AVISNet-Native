@@ -1,5 +1,6 @@
 package dev.avisnet.next.app
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -18,12 +20,16 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,6 +45,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import dev.avisnet.next.app.about.AboutScreen
+import dev.avisnet.next.app.about.Release
 import dev.avisnet.next.app.access.AccessFlow
 import dev.avisnet.next.app.agenda.AgendaScreen
 import dev.avisnet.next.app.booking.BookingScreen
@@ -78,6 +86,7 @@ private object Route {
     const val CHOICES = "choices"
     const val AVAILABILITY = "availability"
     const val BOOKING = "booking"
+    const val ABOUT = "about"
 }
 
 private enum class Tab(val route: String, val label: Int, val icon: ImageVector) {
@@ -91,7 +100,11 @@ fun AvisApp(model: AppModel, unlock: Unlock) {
     val root by model.root.collectAsStateWithLifecycle()
     when (val now = root) {
         Root.Starting -> Box(Modifier.fillMaxSize(), Alignment.Center) { Drop(Avis.colors.drop, Modifier.width(88.dp), glint = true) }
-        is Root.SignedOut -> key(now) { AccessFlow(now.access) }
+        is Root.SignedOut -> key(now) {
+            var about by rememberSaveable { mutableStateOf(false) }
+            BackHandler(about) { about = false }
+            if (about) AboutScreen(model.updates, onBack = { about = false }) else AccessFlow(now.access, onAbout = { about = true })
+        }
         // La chiave ricrea la navigazione a ogni sessione: niente schermate di un account in quello dopo.
         is Root.SignedIn -> key(now) {
             // Bloccata, le schermate non esistono proprio (nemmeno per TalkBack); il posto dove si era resta segnato.
@@ -174,7 +187,13 @@ private fun SignedIn(model: AppModel, donor: DonorModel) {
                     },
                 )
             }
-            composable(Route.PROFILE) { ProfileScreen(donor, logout, model::logout, onOpen = { nav.open(it.route) }, onBack = { nav.popBackStack(Route.PROFILE, inclusive = true) }) }
+            composable(Route.PROFILE) { ProfileScreen(donor, logout, model::logout, onOpen = { nav.open(it.route) }, onAbout = { nav.open(Route.ABOUT) }, onBack = { nav.popBackStack(Route.PROFILE, inclusive = true) }) }
+            composable(Route.ABOUT) { AboutScreen(model.updates, onBack = { nav.popBackStack(Route.ABOUT, inclusive = true) }) }
+        }
+        // Solo sulla Tessera: non deve interrompere una prenotazione.
+        val release = model.updates.toTell
+        if (release != null && route == Route.CARD) {
+            NewVersion(release, onLater = model.updates::markTold, onSee = { nav.open(Route.ABOUT) })
         }
         // Dopo NavHost: serve il grafo. Prima dell'invio senza esito, che resta davanti.
         LaunchedEffect(model.openNotices) {
@@ -195,6 +214,20 @@ private fun SignedIn(model: AppModel, donor: DonorModel) {
         }
     }
 }
+
+@Composable
+private fun NewVersion(release: Release, onLater: () -> Unit, onSee: () -> Unit) = AlertDialog(
+    onDismissRequest = onLater,
+    title = { Text(stringResource(R.string.updates_dialog_title)) },
+    text = { Text(stringResource(R.string.updates_available, release.version)) },
+    confirmButton = {
+        TextButton(onClick = {
+            onLater()
+            onSee()
+        }) { Text(stringResource(R.string.updates_dialog_see)) }
+    },
+    dismissButton = { TextButton(onLater) { Text(stringResource(R.string.updates_dialog_later)) } },
+)
 
 private val Extra.route: String
     get() = when (this) {

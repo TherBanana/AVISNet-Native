@@ -223,7 +223,7 @@ class CardScreensTest {
     }
 
     @Test fun profile_asks_before_logging_out() {
-        rule.show { ProfileScreen(model, LogoutState.IDLE, { clicks += "logout" }, {}) {} }
+        rule.show { ProfileScreen(model, LogoutState.IDLE, { clicks += "logout" }, {}, {}) {} }
         rule.onNodeWithText("0 Rh positivo").assertExists()
         rule.save("profile")
         rule.onNodeWithText("Esci").performScrollTo().performClick()
@@ -236,7 +236,7 @@ class CardScreensTest {
 
     @Test fun the_profile_opens_the_choices_only_if_the_province_has_them() {
         backend.menu = backend.menu.copy(choices = ChoiceRules(paperReport = true, availability = true))
-        rule.show { ProfileScreen(model, LogoutState.IDLE, {}, { clicks += it.name }) {} }
+        rule.show { ProfileScreen(model, LogoutState.IDLE, {}, { clicks += it.name }, {}) {} }
         rule.onNodeWithText("Scelte personali").performScrollTo().performClick()
         rule.onNodeWithText("Disponibilità").performScrollTo().performClick()
         assertEquals(listOf("CHOICES", "AVAILABILITY"), clicks)
@@ -245,7 +245,7 @@ class CardScreensTest {
 
     @Test fun profile_failed_logout_offers_retry_even_without_data() {
         backend.onCard = { DataResult.Failure(DataError.Offline) }
-        rule.show(dark = true) { ProfileScreen(model, LogoutState.FAILED, { clicks += "logout" }, {}) {} }
+        rule.show(dark = true) { ProfileScreen(model, LogoutState.FAILED, { clicks += "logout" }, {}, {}) {} }
         rule.onNodeWithText("L’uscita non è riuscita: i dati di accesso sono ancora su questo telefono.").performScrollTo().assertIsDisplayed()
         rule.save("profile-failed")
         rule.onAllNodes(hasText("Riprova") and hasClickAction())[1].performScrollTo().performClick()

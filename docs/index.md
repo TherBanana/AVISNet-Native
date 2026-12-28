@@ -15,6 +15,7 @@ AVISNet Mobile, che è un'app Cordova + jQuery Mobile in WebView. In app si chia
 - Prenotazione, spostamento e cancellazione di donazioni ed esami (invio attivo nelle release, [spento nelle build di sviluppo](build.md)).
 - Esami, sospensioni, benemerenze, sezione, modulistica.
 - Scelte personali e disponibilità.
+- Informazioni sull'app e controllo, facoltativo, delle nuove versioni su GitHub.
 
 Quanto è stato provato davvero, funzione per funzione, è in [Stato e cose aperte](stato.md).
 

@@ -34,6 +34,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -69,12 +70,12 @@ import dev.avisnet.next.data.DataError
 import dev.avisnet.next.protocol.Province
 
 @Composable
-internal fun ChooseScreen(model: AccessModel) {
+internal fun ChooseScreen(model: AccessModel, onAbout: () -> Unit) {
     val load by model.provinces.state.collectAsStateWithLifecycle()
     LaunchedEffect(model) { model.provinces.ensure() }
     val error = load.error
     if (error != null && error.blocks) {
-        BlockScreen(error, busy = false, onRetry = model.provinces::refresh)
+        BlockScreen(error, busy = false, onRetry = model.provinces::refresh, onAbout = onAbout)
         return
     }
     val all = load.value?.info?.provinces
@@ -122,10 +123,15 @@ internal fun ChooseScreen(model: AccessModel) {
                 item(key = "hint") {
                     Text(
                         stringResource(R.string.access_choose_hint),
-                        sides.padding(top = 20.dp, bottom = 24.dp),
+                        sides.padding(top = 20.dp),
                         color = Avis.colors.muted,
                         style = MaterialTheme.typography.bodyMedium,
                     )
+                }
+            }
+            item(key = "about") {
+                Box(sides.fillMaxWidth().padding(top = 12.dp, bottom = 24.dp), Alignment.Center) {
+                    TextButton(onAbout) { Text(stringResource(R.string.about_title)) }
                 }
             }
         }

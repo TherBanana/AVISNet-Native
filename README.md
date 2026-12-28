@@ -27,6 +27,15 @@ apksigner verify --print-certs AVISNet-Native-<versione>.apk
 
 L'impronta SHA-256 del certificato di firma è `df954a695cc206337e2493ae388e27b48019d7f365037d282e69154a242ffe7e`.
 
+### Aggiornamenti
+
+- **Dall'app:** Profilo → Informazioni sull'app → "Controlla ora", oppure accendi il controllo giornaliero. L'app avvisa
+  e apre la pagina della release: l'APK si scarica e si installa a mano. (Dalla versione 0.12.0.)
+- **Con [Obtainium](https://github.com/ImranR98/Obtainium)**, che scarica e aggiorna le app dalle loro release: "Aggiungi
+  app", incolla `https://github.com/TherBanana/AVISNet-Native` e conferma.
+
+Gli aggiornamenti si installano sopra la versione presente, senza perdere l'accesso, perché la firma è la stessa.
+
 ## Segnalare un problema
 
 Vedi [SUPPORT.md](SUPPORT.md): quale modulo usare, e cosa va chiesto invece alla tua AVIS. Le issue sono pubbliche:

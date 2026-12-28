@@ -51,7 +51,7 @@ body:
     attributes:
       label: Versione dell'app
       description: "È scritta in fondo al Profilo."
-      placeholder: "0.11.0"
+      placeholder: "0.12.0"
     validations:
       required: true
   - type: input

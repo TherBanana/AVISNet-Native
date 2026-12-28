@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Informazioni sull’app</string>
+    <string name="about_project">Il progetto</string>
+    <string name="about_author">Autore</string>
+    <string name="about_author_name" translatable="false">TherBanana</string>
+    <string name="about_source">Codice su GitHub</string>
+    <string name="about_docs">Documentazione</string>
+    <string name="about_issues">Segnala un problema</string>
+    <string name="about_issues_public">La pagina è pubblica: non scrivere dati personali.</string>
+    <string name="about_privacy">Sicurezza e privacy</string>
+    <string name="about_license">Licenza</string>
+    <string name="about_license_name" translatable="false">Apache 2.0</string>
+    <string name="about_components">Usa Jetpack Compose, OkHttp e le librerie Kotlin (licenza Apache 2.0) e il carattere Hanken Grotesk (licenza SIL OFL 1.1).</string>
+    <string name="about_no_browser">Su questo telefono non c’è un’app per aprire il collegamento.</string>
+
+    <string name="updates_title">Aggiornamenti</string>
+    <string name="updates_check">Controlla ora</string>
+    <string name="updates_checking">Controllo in corso</string>
+    <string name="updates_none">Hai già l’ultima versione.</string>
+    <string name="updates_available">È disponibile la versione %1$s.</string>
+    <string name="updates_failed">Il controllo non è riuscito. Riprova più tardi.</string>
+    <string name="updates_open">Apri la pagina su GitHub</string>
+    <string name="updates_automatic">Controlla ogni giorno</string>
+    <string name="updates_how">Quando apri l’app chiede a GitHub se c’è una nuova versione. GitHub vede il tuo indirizzo IP, nessun dato da donatore. L’app non installa niente da sola.</string>
+    <string name="updates_dialog_title">C’è una nuova versione</string>
+    <string name="updates_dialog_see">Vedi</string>
+    <string name="updates_dialog_later">Più tardi</string>
+</resources>

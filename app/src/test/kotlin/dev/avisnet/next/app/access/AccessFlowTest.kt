@@ -39,7 +39,7 @@ class AccessFlowTest {
         Samples.province.takeIf { reason != null }, reason,
     ) { signedIn++ }
 
-    private fun show(model: AccessModel, dark: Boolean = false) = rule.show(dark) { AccessFlow(model) }
+    private fun show(model: AccessModel, dark: Boolean = false) = rule.show(dark) { AccessFlow(model, onAbout = {}) }
 
     private fun field(label: String) = rule.onNode(hasSetTextAction() and hasText(label))
 

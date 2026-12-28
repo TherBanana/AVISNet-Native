@@ -37,6 +37,7 @@ import dev.avisnet.next.app.BuildConfig
 import dev.avisnet.next.app.DonorModel
 import dev.avisnet.next.app.LogoutState
 import dev.avisnet.next.app.R
+import dev.avisnet.next.app.about.LinkRow
 import dev.avisnet.next.app.ui.Avis
 import dev.avisnet.next.app.ui.ErrorPanel
 import dev.avisnet.next.app.ui.Gutter
@@ -50,7 +51,7 @@ import dev.avisnet.next.app.ui.text
 import dev.avisnet.next.data.Tesserino
 
 @Composable
-fun ProfileScreen(model: DonorModel, logout: LogoutState, onLogout: () -> Unit, onOpen: (Extra) -> Unit, onBack: () -> Unit) {
+fun ProfileScreen(model: DonorModel, logout: LogoutState, onLogout: () -> Unit, onOpen: (Extra) -> Unit, onAbout: () -> Unit, onBack: () -> Unit) {
     OnScreenStart(model) {
         model.card.ensure()
         model.menu.ensure()
@@ -85,7 +86,7 @@ fun ProfileScreen(model: DonorModel, logout: LogoutState, onLogout: () -> Unit, 
                         else -> Text(stringResource(R.string.loading), color = Avis.colors.muted)
                     }
                 }
-                Leave(logout, onAsk = { asking = true }, onRetry = onLogout)
+                Leave(logout, onAsk = { asking = true }, onRetry = onLogout, onAbout)
             }
         }
     }
@@ -132,7 +133,7 @@ private fun Entry(label: Int, value: String?) {
 }
 
 @Composable
-private fun Leave(logout: LogoutState, onAsk: () -> Unit, onRetry: () -> Unit) {
+private fun Leave(logout: LogoutState, onAsk: () -> Unit, onRetry: () -> Unit, onAbout: () -> Unit) {
     Column(Modifier.padding(top = 24.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text(stringResource(R.string.profile_notifications), color = Avis.colors.muted, style = MaterialTheme.typography.bodySmall)
         if (logout == LogoutState.FAILED) {
@@ -143,6 +144,7 @@ private fun Leave(logout: LogoutState, onAsk: () -> Unit, onRetry: () -> Unit) {
             LogoutState.RUNNING -> MainButton(stringResource(R.string.profile_logout), {}, Modifier.fillMaxWidth(), busy = true)
             LogoutState.FAILED -> MainButton(stringResource(R.string.retry), onRetry, Modifier.fillMaxWidth())
         }
+        LinkRow(stringResource(R.string.about_title), onClick = onAbout)
         Column {
             Text(stringResource(R.string.profile_unofficial), color = Avis.colors.muted, style = MaterialTheme.typography.labelSmall)
             Text(stringResource(R.string.profile_version, BuildConfig.VERSION_NAME), color = Avis.colors.muted, style = MaterialTheme.typography.labelSmall)

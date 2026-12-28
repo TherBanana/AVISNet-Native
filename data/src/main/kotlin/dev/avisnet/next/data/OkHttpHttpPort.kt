@@ -42,7 +42,7 @@ import okio.BufferedSink
  *   repeats a request by itself after `503` with `Retry-After: 0` (and `408`, `421` when the setting is
  *   on). Every POST therefore carries a one-shot body, which makes OkHttp send it exactly once, whatever
  *   the server answers. A GET has no body to mark: OkHttp repeats it once after `503` with
- *   `Retry-After: 0`. That is accepted: the only GET is the read of the tracker, and the repetition
+ *   `Retry-After: 0`. That is accepted: a GET (the tracker, a form, the latest release on GitHub) only reads, and the repetition
  *   is pinned by a test so that a change of OkHttp is noticed.
  * - **Timeouts** are explicit (see [HttpTimeouts]); the overall one also bounds the reading of the body.
  * - **Body**: only for a 2xx (the body of an error is never read), at most `maxResponseBytes` AFTER the

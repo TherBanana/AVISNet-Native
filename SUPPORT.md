@@ -28,7 +28,7 @@ aggiungi un 👍 o i tuoi dettagli.
 
 **Le issue sono pubbliche.** Niente PIN, codice fiscale, nomi, contatti, dati sanitari o schermate che li mostrano.
 
-La versione dell'app è scritta in fondo al Profilo.
+La versione dell'app è scritta in fondo al Profilo e in "Informazioni sull'app", che si apre anche prima di accedere.
 
 ## Problemi di sicurezza
 

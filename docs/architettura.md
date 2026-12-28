@@ -42,5 +42,7 @@ l'orologio una volta sola e ritenta **una** volta se le credenziali sono rifiuta
   minuti; una lettura fallita non si ripete da sola.
 - `Backend` è l'interfaccia verso i dati (`DataLayerBackend` vero, `FakeBackend` nei test). Niente libreria di DI:
   compone `AvisApplication`.
+- `UpdateCheck` confronta l'ultima release su GitHub con la versione installata (vedi
+  [Sicurezza e privacy](sicurezza-privacy.md#verso-github)). Non dipende dalla sessione e non passa dal server AVIS.
 - `SourceGuardTest` vieta nei sorgenti, fuori dallo store della sessione, l'accesso alle credenziali e la costruzione
   diretta dei client del protocollo. Protegge dagli errori, non da codice scritto apposta.

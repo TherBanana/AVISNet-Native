@@ -1,5 +1,12 @@
 # Modifiche
 
+## 0.12.0
+
+- Pagina "Informazioni sull'app", dal Profilo e dalla schermata di accesso: autore, codice, documentazione, segnalazioni,
+  privacy e licenza.
+- Controllo delle nuove versioni su GitHub, a richiesta o una volta al giorno. Quello giornaliero è spento finché non lo
+  accendi; l'app non installa niente da sola.
+
 ## 0.11.0
 
 Prima versione pubblica. App **non ufficiale**, non affiliata ad AVIS o Caleidoscopio. Richiede Android 8.0 o successivo.

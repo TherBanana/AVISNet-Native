@@ -1,6 +1,9 @@
 package dev.avisnet.next.app
 
 import android.app.Application
+import android.content.Context
+import dev.avisnet.next.app.about.AppLinks
+import dev.avisnet.next.app.about.UpdateCheck
 import dev.avisnet.next.app.booking.BookingMark
 import dev.avisnet.next.app.booking.FavoritePlaces
 import dev.avisnet.next.app.notices.AndroidAlerts
@@ -19,15 +22,16 @@ class AvisApplication : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     val backend: Backend by lazy {
+        val http = OkHttpHttpPort.create()
         DataLayerBackend(
             DataLayer(
                 config = DataConfig(
                     trackerLocation = BuildConfig.TRACKER_URL,
-                    installedAppVersion = BuildConfig.VERSION_CODE,
+                    installedAppVersion = BuildConfig.PROTOCOL_VERSION,
                     bookingWritesEnabled = BuildConfig.BOOKING_WRITES,
                     choiceWritesEnabled = BuildConfig.CHOICE_WRITES,
                 ),
-                http = OkHttpHttpPort.create(),
+                http = http,
                 sessionStore = sessionStore(this),
             ),
             bookingEnabled = BuildConfig.BOOKING_WRITES,
@@ -35,6 +39,7 @@ class AvisApplication : Application() {
             bookingMark = BookingMark(File(noBackupFilesDir, "booking-unsure")),
             favorites = FavoritePlaces(File(noBackupFilesDir, "favorite-places")),
             alerts = NoticeAlerts(File(noBackupFilesDir, "notice-alerts"), AndroidAlerts(this)),
+            updates = UpdateCheck(getSharedPreferences("updates", Context.MODE_PRIVATE), BuildConfig.VERSION_NAME) { http.get(AppLinks.LATEST_RELEASE) },
         )
     }
 }

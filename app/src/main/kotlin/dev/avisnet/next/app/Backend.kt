@@ -1,5 +1,6 @@
 package dev.avisnet.next.app
 
+import dev.avisnet.next.app.about.UpdateCheck
 import dev.avisnet.next.app.booking.BookingMark
 import dev.avisnet.next.app.booking.FavoritePlaces
 import dev.avisnet.next.app.notices.NoticeAlerts
@@ -84,6 +85,9 @@ interface Backend {
     /** Gli avvisi come notifiche del telefono (controllo periodico: solo letture). */
     val alerts: NoticeAlerts
 
+    /** Le nuove versioni dell'app, chieste a GitHub: il server dell'Avis non c'entra. */
+    val updates: UpdateCheck
+
     suspend fun bookingTypes(place: BookingId?, replacing: BookingTarget?, kind: BookingKind): DataResult<BookingOutcome<List<BookingOption>>>
     suspend fun bookingPlaces(type: BookingId?, replacing: BookingTarget?, kind: BookingKind): DataResult<BookingOutcome<List<BookingOption>>>
     suspend fun bookingMonths(choice: BookingChoice, replacing: BookingTarget?): DataResult<BookingOutcome<List<BookingOption>>>
@@ -135,6 +139,7 @@ class DataLayerBackend(
     private val bookingMark: BookingMark,
     private val favorites: FavoritePlaces,
     override val alerts: NoticeAlerts,
+    override val updates: UpdateCheck,
 ) : Backend {
     override var bookingUnsure by bookingMark::raised
     override var bookingUnsureKind by bookingMark::kind

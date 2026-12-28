@@ -22,10 +22,12 @@ android {
         applicationId = "dev.avisnet.next"
         minSdk = 26 // java.time senza desugaring
         targetSdk = 37
-        // GATE DI RILASCIO (docs/build.md, A11): stessa scala di `appMinimumVersion` del tracker (4 cifre).
-        // 1046 e' la versione dell'app ufficiale da cui e' ricostruito il protocollo.
-        versionCode = 1046
-        versionName = "0.11.0"
+        // Solo per Android: cresce di uno a ogni release (non puo' scendere sotto 1046, il codice della 0.11.0).
+        versionCode = 1047
+        versionName = "0.12.0"
+        // GATE DI RILASCIO (docs/build.md, A11): la versione dell'app ufficiale da cui e' ricostruito il protocollo, nella scala
+        // di `appMinimumVersion` del tracker. Cambia solo dopo aver verificato il protocollo, non a ogni release.
+        buildConfigField("int", "PROTOCOL_VERSION", "1046")
         buildConfigField("boolean", "BOOKING_WRITES", "$bookingWrites")
         buildConfigField("boolean", "CHOICE_WRITES", "$choiceWrites")
         buildConfigField("String", "TRACKER_URL", "\"https://support.caleidoscopio.it/tracker/AVISNetMobile.json\"")

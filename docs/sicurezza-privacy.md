@@ -27,6 +27,13 @@ L'app tratta dati sanitari. Queste regole valgono per ogni modifica.
 - Le prove vere sono manuali, con il proprio account, prima in sola lettura.
 - Chi trova un problema di sicurezza nel backend lo segnala in privato al fornitore, senza pubblicarlo.
 
+## Verso GitHub
+
+- L'app chiede a `api.github.com` qual è l'ultima release solo se si tocca "Controlla ora" o si accende "Controlla ogni
+  giorno", **spento** all'inizio. Acceso, il controllo parte all'apertura dell'app, al massimo uno riuscito al giorno.
+- GitHub vede l'indirizzo IP e il nome del client (`AVISNet-Next`). Nessun dato del donatore, della sua AVIS o del telefono.
+- L'app non scarica e non installa aggiornamenti: apre la pagina della release nel browser.
+
 ## Nel repository
 
 Mai dati veri (le fixture sono inventate), mai il codice o le risorse dell'app originale, mai APK, chiavi di firma o

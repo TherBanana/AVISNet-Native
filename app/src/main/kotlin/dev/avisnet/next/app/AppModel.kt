@@ -59,6 +59,13 @@ class AppModel(
         private set
     private var leftAt: Long? = null
 
+    val updates get() = backend.updates
+
+    /** Non in [longScope]: l'avvio ne aspetta i lavori, e GitHub non deve rallentarlo. */
+    fun checkForUpdates() {
+        viewModelScope.launch { updates.checkIfDue() }
+    }
+
     /** L'app non si vede piu' (non per una rotazione). */
     fun left() {
         leftAt = clock()

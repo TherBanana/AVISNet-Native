@@ -58,6 +58,7 @@ class MainActivity : ComponentActivity() {
         // Prima delle schermate: chi torna dopo un po' trova il blocco, non i dati.
         model.returned()
         super.onStart()
+        model.checkForUpdates()
     }
 
     override fun onStop() {

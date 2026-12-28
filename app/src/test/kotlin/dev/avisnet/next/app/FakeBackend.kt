@@ -1,5 +1,8 @@
 package dev.avisnet.next.app
 
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import dev.avisnet.next.app.about.UpdateCheck
 import dev.avisnet.next.app.notices.AlertSystem
 import dev.avisnet.next.app.notices.NoticeAlerts
 import dev.avisnet.next.data.AppointmentPage
@@ -21,6 +24,9 @@ import dev.avisnet.next.protocol.FormDocument
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalTime
+import org.json.JSONObject
+
+internal fun release(version: String, notes: String = "") = JSONObject().put("tag_name", "v$version").put("body", notes).toString()
 
 /** Un [Backend] finto: ogni risposta e' una lambda sostituibile (puo' sospendersi); [calls] registra i nomi. Solo dati sintetici. */
 class FakeBackend : Backend {
@@ -65,6 +71,13 @@ class FakeBackend : Backend {
 
     val phone = FakePhone()
     override val alerts = NoticeAlerts(File.createTempFile("alerts", null).apply { delete(); deleteOnExit() }, phone)
+
+    /** La risposta di GitHub; [release] ne scrive una. */
+    var onLatestRelease: suspend () -> String = { release("0.0.1") }
+    override val updates by lazy {
+        val saved = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("updates-test", Context.MODE_PRIVATE)
+        UpdateCheck(saved, "0.11.0") { calls += "release"; onLatestRelease() }
+    }
     override var favoritePlaces = emptySet<String>()
 
     override suspend fun bookingTypes(place: BookingId?, replacing: BookingTarget?, kind: BookingKind) = call("types") { kinds += kind; replaced += replacing; onTypes(place) }
