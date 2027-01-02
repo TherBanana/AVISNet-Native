@@ -61,6 +61,10 @@ privacy, design, stato e contratto API.
 Vedi [CONTRIBUTING.md](CONTRIBUTING.md) e il [codice di condotta](CODE_OF_CONDUCT.md). I problemi di sicurezza si
 segnalano in privato: [SECURITY.md](SECURITY.md).
 
+## Sostieni il progetto
+
+Se l'app ti è utile, puoi sostenere chi la sviluppa con [GitHub Sponsors](https://github.com/sponsors/TherBanana). È del tutto facoltativo. Non è una donazione ad AVIS.
+
 ## Licenza
 
 [Apache 2.0](LICENSE). Il font Hanken Grotesk ha la sua [licenza OFL](app/licenses/HankenGrotesk-OFL.txt). La licenza non
